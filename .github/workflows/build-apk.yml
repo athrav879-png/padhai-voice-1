@@ -1,0 +1,24 @@
+name
+:
+Build Android APK
+
+
+on
+:
+
+workflow_dispatch
+:
+null
+
+
+push
+:
+1 key
+
+
+jobs
+:
+
+
+build
+:
