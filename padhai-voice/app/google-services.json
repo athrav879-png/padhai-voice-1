@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "545034579032",
+    "project_id": "gen-lang-client-0242748220",
+    "storage_bucket": "gen-lang-client-0242748220.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:545034579032:android:91567beb75fc217c2fee2d",
+        "android_client_info": {
+          "package_name": "com.aistudio.padhaivoice.kqmvtx"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAfyzalpSENYWQa1n6t66xzCN4PIiUExs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

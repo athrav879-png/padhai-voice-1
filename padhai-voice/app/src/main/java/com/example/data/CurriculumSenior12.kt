@@ -1,0 +1,331 @@
+package com.example.data
+
+private fun c12Ch(
+  bookId: String,
+  num: Int,
+  title: String,
+  summary: String,
+  mins: Int,
+  objectives: List<String>,
+  sections: List<Pair<String, String>>,
+  takeaways: List<String>,
+  shortQ: Pair<String, String>,
+  longQ: Pair<String, String>,
+  mcq: Triple<String, List<String>, Int>,
+  mcqExplain: String,
+): Chapter {
+  val cid = "${bookId}_$num"
+  return Chapter(
+    id = cid,
+    bookId = bookId,
+    number = num,
+    title = title,
+    summary = summary,
+    readMinutes = mins,
+    objectives = objectives,
+    sections = sections.map { ChapterSection(it.first, it.second) },
+    takeaways = takeaways,
+    questions = listOf(
+      QuestionAnswer("${cid}_q1", QuestionType.SHORT, shortQ.first, shortQ.second, "2 Marks"),
+      QuestionAnswer("${cid}_q2", QuestionType.LONG, longQ.first, longQ.second, "5 Marks"),
+      QuestionAnswer(
+        id = "${cid}_q3",
+        type = QuestionType.MCQ,
+        question = mcq.first,
+        answer = mcqExplain,
+        marks = "1 Mark",
+        options = mcq.second,
+        correctOptionIndex = mcq.third,
+      ),
+    ),
+  )
+}
+
+internal fun buildClass12Books(): List<Book> = listOf(
+  Book(
+    id = "c12_phy", classId = "class_12", subjectId = "physics",
+    title = "Physics XII — Electromagnetism", subtitle = "Electrostatics, optics, atoms & semiconductors",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c12Ch(
+        "c12_phy", 1, "Electric Charges and Fields",
+        "Apply Coulomb's Law, electric field lines, dipole torque, and Gauss's Theorem confidently.",
+        5,
+        listOf("State Coulomb's Law in scalar form", "Sketch properties of electric field lines", "Understand electric flux and Gauss's Law"),
+        listOf(
+          "Coulomb's Inverse-Square Law" to "Two stationary point charges q₁ and q₂ separated by distance r attract or repel each other with force F = k·|q₁q₂| / r². Like charges repel; opposite charges attract.",
+          "Electric Field & Gauss's Law" to "Electric field lines originate on positive charges, end on negative ones, and never intersect. Gauss's Law elegantly states that total electric flux escaping any closed surface equals enclosed charge divided by ε₀.",
+        ),
+        listOf("Electric charge is quantized: q = n × e.", "Field lines never cross because a point cannot have two directions of force."),
+        "Why do two electric field lines never intersect each other?" to "If two field lines intersected, the electric field at that point would point in two directions simultaneously, which is physically impossible.",
+        "State Gauss's Law and explain how it simplifies finding electric fields." to "Gauss's Law states that the net electric flux Φ through any closed Gaussian surface equals q_enclosed / ε₀. For symmetric shapes like spheres, cylinders, or infinite planes, choosing a matching Gaussian surface gives the electric field magnitude in just a few algebraic lines.",
+        Triple("If distance between two point charges is doubled, electrostatic force becomes:", listOf("Double", "Half", "One-fourth", "Four times"), 2),
+        "By the inverse-square law (1/r²), doubling r reduces force to 1/4.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_chem", classId = "class_12", subjectId = "chemistry",
+    title = "Chemistry XII — Board Mastery", subtitle = "Solutions, electrochemistry, kinetics & organics",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c12Ch(
+        "c12_chem", 1, "Solutions & Colligative Properties",
+        "Master molarity, molality, Raoult's Law, osmotic pressure, and boiling point elevation.",
+        5,
+        listOf("Compare molarity vs. temperature-independent molality", "State Raoult's Law for ideal solutions", "Explain reverse osmosis desalination"),
+        listOf(
+          "Concentration Terms" to "Molarity (M) measures moles of solute per litre of solution and shifts slightly with temperature. Molality (m) measures moles per kilogram of solvent and remains unaffected by temperature changes.",
+          "Colligative Properties" to "Four properties depend purely on the number of solute particles—not their identity: relative lowering of vapour pressure, elevation of boiling point, depression of freezing point, and osmotic pressure.",
+        ),
+        listOf("Molality is preferred over molarity when temperature varies.", "Reverse osmosis (RO) purifies seawater using pressure above osmotic pressure."),
+        "Why is molality preferred over molarity in thermodynamic studies?" to "Molality depends on mass of solvent, which does not change with temperature, whereas molarity depends on volume which expands or contracts with heat.",
+        "Name the four colligative properties and state one daily application of any one." to "The four colligative properties are: relative lowering of vapour pressure, boiling point elevation, freezing point depression, and osmotic pressure. Application: sprinkling salt lowers ice's freezing point to clear snowy roads, and RO water purifiers use osmotic pressure.",
+        Triple("Which property depends only on the number of solute particles?", listOf("Colour", "Colligative property", "Taste", "Odour"), 1),
+        "Colligative properties are driven solely by particle count in solution.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_bio", classId = "class_12", subjectId = "biology",
+    title = "Biology XII — Genetics & Life", subtitle = "Inheritance, DNA, biotechnology & ecology",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c12Ch(
+        "c12_bio", 1, "Molecular Basis of Inheritance",
+        "Explore Watson-Crick DNA double helix, semi-conservative replication, transcription, and codons.",
+        5,
+        listOf("Describe DNA base-pairing rules", "Trace DNA → RNA → Protein central dogma", "Understand characteristics of the genetic code"),
+        listOf(
+          "DNA Double Helix" to "DNA carries hereditary instructions in two antiparallel sugar-phosphate strands twisted like a spiral ladder. Adenine pairs with Thymine (A=T, two H-bonds) and Guanine pairs with Cytosine (G≡C, three H-bonds).",
+          "Central Dogma" to "Cells copy DNA into DNA (Replication), transcribe DNA into messenger RNA (Transcription), and translate mRNA triplets called codons into amino acids at ribosomes to build proteins (Translation).",
+        ),
+        listOf("Chargaff's rule: amount of A = T and G = C.", "Genetic code is triplet, universal, and nearly unambiguous."),
+        "In DNA, which nitrogenous base always pairs with Guanine?" to "Guanine (G) always pairs with Cytosine (C) through three hydrogen bonds.",
+        "Explain the Central Dogma of molecular biology in three clear stages." to "1) Replication: DNA synthesizes an identical copy before cell division. 2) Transcription: one DNA template strand produces messenger RNA (mRNA). 3) Translation: ribosomes read three-letter mRNA codons to link amino acids into functional proteins.",
+        Triple("How many nitrogen bases form one genetic codon?", listOf("1", "2", "3", "4"), 2),
+        "Every codon consists of a sequence of three nucleotide bases coding one amino acid.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_math", classId = "class_12", subjectId = "math",
+    title = "Mathematics XII — Calculus", subtitle = "Matrices, derivatives, integrals & probability",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c12Ch(
+        "c12_math", 1, "Continuity & Differentiability",
+        "Grasp limits, smooth curves, chain rule, and derivatives for real-world rates of change.",
+        5,
+        listOf("Check continuity using left/right limits", "Differentiate composite functions via chain rule", "Interpret derivative as instantaneous slope"),
+        listOf(
+          "What Makes a Curve Continuous?" to "Intuitively, a function f(x) is continuous at x = c if you can draw its graph across c without lifting your pen—meaning left-hand limit, right-hand limit, and f(c) are all finite and equal.",
+          "The Power of Derivatives" to "A derivative measures how fast a quantity changes at a single instant—like speed as the derivative of distance. Remember core rules: d/dx(xⁿ) = n·xⁿ⁻¹, d/dx(sin x) = cos x, and d/dx(eˣ) = eˣ.",
+        ),
+        listOf("Every differentiable function is continuous, though not vice versa.", "Chain rule differentiates outer function first, then multiplies by inner derivative."),
+        "Find the derivative of f(x) = 3x² + 5x − 7 with respect to x." to "Differentiating term by term: f'(x) = 6x + 5.",
+        "Explain the geometric meaning of a derivative and state the Chain Rule formula." to "Geometrically, the derivative f'(c) equals the slope of the tangent line touching the curve y = f(x) at x = c. For composite functions y = f(g(x)), the Chain Rule states dy/dx = f'(g(x)) · g'(x).",
+        Triple("What is the derivative of sin(x)?", listOf("-cos(x)", "cos(x)", "tan(x)", "sin(x)"), 1),
+        "The instantaneous rate of change of sin(x) is +cos(x).",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_acc", classId = "class_12", subjectId = "accountancy",
+    title = "Company Accounts XII", subtitle = "Partnerships, share capital & financial ratios",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c12Ch(
+        "c12_acc", 1, "Accounting Ratios Analysis",
+        "Evaluate liquidity, solvency, and profitability cleanly using Current and Debt-Equity ratios.",
+        5,
+        listOf("Compute Current Ratio and Quick Ratio", "Interpret Debt-to-Equity ratio", "Judge company health using profitability ratios"),
+        listOf(
+          "Liquidity Ratios" to "Current Ratio = Current Assets ÷ Current Liabilities measures short-term bill-paying safety; an ideal benchmark is 2:1. Quick Ratio subtracts inventory and prepaid expenses for an even stricter cash check (ideal 1:1).",
+          "Solvency & Profitability" to "Debt-to-Equity Ratio compares long-term borrowed funds to shareholders' funds, guarding against excess debt. Net Profit Ratio expresses final profit earned per ₹100 of revenue.",
+        ),
+        listOf("Ideal Current Ratio = 2:1; Ideal Quick Ratio = 1:1.", "Ratios turn raw financial tables into actionable decisions."),
+        "What is the formula and ideal benchmark for the Current Ratio?" to "Current Ratio = Current Assets / Current Liabilities. Its ideal benchmark is 2:1.",
+        "Why is the Quick Ratio considered a tougher test of liquidity than the Current Ratio?" to "Inventory takes time to sell and prepaid expenses cannot pay creditors directly. By excluding both from current assets, the Quick Ratio checks whether a business can clear urgent liabilities with cash and near-cash alone.",
+        Triple("If Current Assets are ₹6,00,000 and Current Liabilities are ₹3,00,000, Current Ratio is:", listOf("1:2", "2:1", "3:1", "1:1"), 1),
+        "Dividing ₹6,00,000 by ₹3,00,000 yields exactly 2:1.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_bst", classId = "class_12", subjectId = "business",
+    title = "Business Studies XII", subtitle = "Management principles, planning & marketing",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_bst", 1, "Principles of Management",
+        "Master Henri Fayol's 14 principles and F.W. Taylor's scientific management concepts.",
+        5,
+        listOf("Contrast Fayol's administrative view with Taylor's shop-floor focus", "Explain Unity of Command and Division of Work", "Apply principles to real teams"),
+        listOf(
+          "Fayol's Guiding Pillars" to "Division of Work boosts speed through specialization. Unity of Command requires every employee to report to only one boss—avoiding conflicting orders. Esprit de Corps celebrates team spirit over individual ego.",
+          "Taylor's Scientific Approach" to "F.W. Taylor advocated 'Science, Not Rule of Thumb', replacing guesswork with measured time studies, standardized tools, and fair cooperation between workers and managers.",
+        ),
+        listOf("Unity of Command prevents confusion; Unity of Direction aligns goals.", "Principles are flexible guidelines, not rigid laws."),
+        "State the principle of 'Unity of Command' in one clear sentence." to "Unity of Command states that every employee should receive orders from and be accountable to only one superior at a time.",
+        "Differentiate between Fayol's Unity of Command and Unity of Direction." to "Unity of Command applies to one employee having a single boss to prevent confusion and dual subordination. Unity of Direction applies to an entire department or team pursuing one common plan under one head to ensure coordinated effort.",
+        Triple("Which principle promotes harmony and 'I' replaced by 'We'?", listOf("Scalar Chain", "Esprit de Corps", "Remuneration", "Centralisation"), 1),
+        "Esprit de Corps fosters mutual trust, unity, and team pride.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_eco", classId = "class_12", subjectId = "economics",
+    title = "Macroeconomics XII", subtitle = "National income, money, RBI & fiscal budget",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c12Ch(
+        "c12_eco", 1, "Money and Banking (RBI)",
+        "Learn how money simplifies exchange, how banks create credit, and how RBI steers inflation.",
+        5,
+        listOf("List primary functions of money", "Explain the Credit Multiplier formula", "Distinguish Repo Rate, CRR, and SLR"),
+        listOf(
+          "Functions of Money" to "Money eliminated the awkward 'double coincidence of wants' in barter. It works as a medium of exchange, a common measure of value, a reliable store of value, and a standard for deferred payments.",
+          "Central Bank Controls" to "The Reserve Bank of India (RBI) issues currency notes and controls credit supply. Raising the Repo Rate makes borrowing costlier to cool inflation; lowering it encourages investment and jobs.",
+        ),
+        listOf("Money Multiplier = 1 / LRR (Legal Reserve Ratio).", "RBI acts as Banker's Bank and Lender of Last Resort."),
+        "What is the formula for the credit/money multiplier?" to "Money Multiplier = 1 / LRR (Legal Reserve Ratio).",
+        "Explain how the RBI uses Repo Rate and CRR to control high inflation." to "During inflation, RBI raises the Repo Rate so commercial banks pay more to borrow short-term funds and in turn raise loan interest rates. It also hikes CRR (Cash Reserve Ratio), locking more deposits with RBI and shrinking lending capacity to calm prices.",
+        Triple("Which institution issues currency notes (above ₹1) in India?", listOf("SBI", "Reserve Bank of India", "NITI Aayog", "SEBI"), 1),
+        "The RBI holds the sole authority to issue banknotes in India.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_his", classId = "class_12", subjectId = "history",
+    title = "Themes in Indian History XII", subtitle = "Harappa, bhakti-sufi & freedom movement",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_his", 1, "Bricks, Beads and Bones (Harappa)",
+        "Explore Mohenjodaro's remarkable town planning, covered drains, seals, and global trade.",
+        5,
+        listOf("Describe grid-pattern urban planning", "Explain the Great Bath and drainage system", "List major Harappan craft exports"),
+        listOf(
+          "Planned Twin Cities" to "Cities like Mohenjodaro featured a raised fortified Citadel and a sprawling Lower Town laid out on straight grid streets intersecting at right angles. Standardized baked bricks made walls sturdy and uniform.",
+          "Remarkable Sanitation & Trade" to "Every house connected to street-side covered drains with inspection slabs—unmatched hygiene for the ancient world. Steatite seals stamped trade bundles shipped as far as Oman and Mesopotamia.",
+        ),
+        listOf("Harappan seals often depict unicorns, bulls, and undeciphered script.", "Harappa flourished between roughly 2600 BCE and 1900 BCE."),
+        "Mention two outstanding features of Mohenjodaro's drainage system." to "Drains were built cleanly along straight grid streets and covered with removable stone slabs for easy periodic cleaning.",
+        "Describe the major town-planning features of the Harappan Civilization." to "Harappan cities were carefully divided into an elevated Citadel for public structures (like the Great Bath and granary) and a residential Lower Town. Roads met at right angles, standardized bricks were used everywhere, homes featured private courtyards and wells, and covered drains ensured clean sanitation.",
+        Triple("Which Harappan site is famous for its stepped 'Great Bath'?", listOf("Lothal", "Mohenjodaro", "Kalibangan", "Dholavira"), 1),
+        "The watertight Great Bath lies on the Citadel mound at Mohenjodaro.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_geo", classId = "class_12", subjectId = "geography",
+    title = "Human Geography XII", subtitle = "Population, primary activities & world trade",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_geo", 1, "Human Development Indicators",
+        "Learn why income alone cannot measure progress—explore HDI, health, and education.",
+        5,
+        listOf("Distinguish economic growth from human development", "Name the three pillars of the HDI index", "Understand Dr. Mahbub ul Haq's vision"),
+        listOf(
+          "Growth vs. Development" to "Economic growth simply tracks expanding income or output. Human development, pioneered by Dr. Mahbub ul Haq and Amartya Sen, focuses on expanding people's choices, dignity, health, and freedom.",
+          "Measuring HDI" to "Published annually by UNDP, the Human Development Index scores nations from 0 to 1 using three equal dimensions: a long and healthy life (life expectancy), access to knowledge (education), and a decent standard of living (purchasing power).",
+        ),
+        listOf("HDI score lies strictly between 0 and 1.", "Four pillars: Equity, Sustainability, Productivity, and Empowerment."),
+        "What are the three key dimensions used to calculate the HDI?" to "1) Health (life expectancy at birth), 2) Education (years of schooling), and 3) Decent standard of living (GNI per capita).",
+        "Explain the four pillars of Human Development with a brief line for each." to "1) Equity: equal access to opportunities for all. 2) Sustainability: preserving resources for future generations. 3) Productivity: investing in human skills and health. 4) Empowerment: giving citizens voice and power to shape their own lives.",
+        Triple("Who publishes the annual Human Development Report?", listOf("WHO", "UNDP", "FIFA", "ISRO"), 1),
+        "The United Nations Development Programme (UNDP) compiles and releases HDI rankings.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_pol", classId = "class_12", subjectId = "polsci",
+    title = "Contemporary World Politics XII", subtitle = "UN reform, global security & Indian diplomacy",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_pol", 1, "United Nations & Global Peace",
+        "Understand the UN's principal organs, Security Council veto power, and India's role.",
+        5,
+        listOf("List key organs of the United Nations", "Explain permanent vs. non-permanent Council seats", "Summarize India's case for Security Council reform"),
+        listOf(
+          "Preventing Global Conflict" to "Founded in 1945 after World War II, the United Nations aims to preserve international peace, foster human rights, and coordinate relief for health, climate, and poverty worldwide.",
+          "Security Council & Veto" to "The UN Security Council holds 15 members: 5 permanent nations with veto power (USA, UK, France, Russia, China) and 10 non-permanent members elected for two-year terms. Many nations, including India, advocate expanding permanent seats to reflect today's diverse world.",
+        ),
+        listOf("UN Day is observed every year on 24 October.", "General Assembly gives every member nation one equal vote."),
+        "Name the five permanent members (P5) of the UN Security Council." to "The five permanent members are the United States, United Kingdom, France, Russia, and China.",
+        "Why does India present a strong case for a permanent seat in the UN Security Council?" to "India is the world's most populous nation, largest democracy, a fast-growing major economy, a top contributor to UN peacekeeping missions, and a consistent supporter of international law and multilateral peace.",
+        Triple("How many non-permanent members serve on the UN Security Council?", listOf("5", "10", "15", "20"), 1),
+        "There are 10 elected non-permanent members serving 2-year terms alongside the P5.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_eng", classId = "class_12", subjectId = "english",
+    title = "Flamingo English XII", subtitle = "Board prose, poetry analysis & formal writing",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_eng", 1, "The Last Lesson",
+        "Alphonse Daudet's poignant story on linguistic identity, regret, and treasuring education.",
+        5,
+        listOf("Analyze why Franz regretted neglecting French", "Understand linguistic chauvinism", "Identify emotional symbolism in M. Hamel's final class"),
+        listOf(
+          "Taking Time for Granted" to "Young Franz skipped studying French assuming tomorrow would always wait. When an order from Berlin halted French lessons in Alsace, he suddenly felt sharp regret seeing elders sitting quietly on the back benches.",
+          "Language as Identity" to "Teacher M. Hamel reminded the town that holding fast to one's native language is like holding the key to freedom. Before dismissal, he wrote 'Vive La France!' firmly on the chalkboard.",
+        ),
+        listOf("Never postpone learning what matters today.", "Language preserves culture, memory, and dignity."),
+        "Why were the village elders sitting quietly on the back benches during the last lesson?" to "They came to thank M. Hamel for forty years of faithful service and express regret that they had not studied their language more seriously earlier.",
+        "What message does Alphonse Daudet convey through 'The Last Lesson'?" to "The story warns against procrastination and highlights the priceless bond between people and their mother tongue. When people lose control over their language, they risk losing part of their cultural identity.",
+        Triple("Which district school is depicted in 'The Last Lesson'?", listOf("Paris", "Alsace", "Lyon", "Geneva"), 1),
+        "The story is set in Alsace during the Franco-Prussian War.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_hin", classId = "class_12", subjectId = "hindi",
+    title = "Aroh Board Hindi 12", subtitle = "Harivansh Rai Bachchan, kavya & nibandh",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c12Ch(
+        "c12_hin", 1, "Atmaparichay (Self-Reflection)",
+        "Harivansh Rai Bachchan ki kavitayein: jag-jeevan ke beech prem, sahanubhooti aur aatmagyan.",
+        5,
+        listOf("Understand lyrical self-expression in modern Hindi poetry", "Identify metaphors (Rupak Alankar)", "Write crisp भावार्थ for board exams"),
+        listOf(
+          "Sneh-Sura Ka Jeevan" to "Kavi kehte hain ki ve sansar ke bhar ko liye phirte hain, phir bhi unke hriday mein sabke liye prem aur masti hai. Unke geet sirf dukh nahi, aasha aur jeevan ki urja baantte hain.",
+          "Kavi Ka Sandesh" to "Harivansh Rai Bachchan manushya ko nirasha chhodkar apne bheetar ke prem aur atma-vishwas ko pehchanne ki prerna dete hain.",
+        ),
+        listOf("‘Sneh-sura’ mein rupak alankar hai.", "Aatmaparichay ki bhasha saral, laybadh aur bhavpurn hai."),
+        "‘Main jag-jeevan ka bhar liye phirta hoon’ se kavi ka kya aashay hai?" to "Iska arth hai ki kavi sansar ke kartavyon aur samasyaon ko poori zimmedari se nibhate hue aage badhte hain.",
+        "Harivansh Rai Bachchan ki kavita ‘Atmaparichay’ ka kendriya bhav spasht kijiye." to "Kavi batate hain ki duniya ko janne se pehle svayam ko samajhna adhik mahatvapurna hai. Jeevan mein sukh-dukh dono aate hain, magar prem, karuna aur umang ke saath jeena hi sacchi sadhana hai.",
+        Triple("‘Atmaparichay’ kavita ke rachayita kaun hain?", listOf("Mahadevi Verma", "Harivansh Rai Bachchan", "Tulsidas", "Jayshankar Prasad"), 1),
+        "Lokpriya kavi Harivansh Rai Bachchan ne ‘Atmaparichay’ ki rachna ki hai.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c12_comp", classId = "class_12", subjectId = "computer",
+    title = "Computer Science XII (SQL & Net)", subtitle = "File handling, stacks, MySQL & networking",
+    boardLabel = "Class 12 · Board Edition", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c12Ch(
+        "c12_comp", 1, "Stacks & Computer Networks",
+        "Master LIFO Stack operations in Python alongside LAN/WAN topologies and protocols.",
+        5,
+        listOf("Implement Push, Pop, and Peek on a stack", "Distinguish LAN, MAN, and WAN networks", "Know HTTP, HTTPS, FTP, and TCP/IP basics"),
+        listOf(
+          "LIFO Stack Data Structure" to "Think of a stack of dinner plates: the last plate placed on top is the first one picked up. That is LIFO—Last In, First Out. Pushing adds an element on top; Popping removes the top element; attempting Pop on an empty stack causes Underflow.",
+          "Connecting Devices Worldwide" to "A LAN links computers inside one lab or building. A MAN covers a city. A WAN spans countries—the Internet being the largest WAN on Earth. HTTPS secures web browsing using encrypted connections.",
+        ),
+        listOf("Stack = LIFO (Last In, First Out).", "HTTPS encrypts data; plain HTTP does not."),
+        "What is meant by Stack Underflow?" to "Stack Underflow occurs when a program tries to pop (remove) an element from a stack that is already empty.",
+        "Compare LAN, MAN, and WAN on geographical coverage and give one example of each." to "LAN (Local Area Network) spans a room or school building (e.g., computer lab). MAN (Metropolitan Area Network) covers a city (e.g., city cable broadband). WAN (Wide Area Network) spans cities and countries (e.g., the Internet).",
+        Triple("Which principle does a Stack data structure follow?", listOf("FIFO", "LIFO", "Random", "Sorted"), 1),
+        "Stacks always remove the most recently added item first (Last In, First Out).",
+      ),
+    ),
+  ),
+)

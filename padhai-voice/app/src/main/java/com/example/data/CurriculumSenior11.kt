@@ -1,0 +1,331 @@
+package com.example.data
+
+private fun c11Ch(
+  bookId: String,
+  num: Int,
+  title: String,
+  summary: String,
+  mins: Int,
+  objectives: List<String>,
+  sections: List<Pair<String, String>>,
+  takeaways: List<String>,
+  shortQ: Pair<String, String>,
+  longQ: Pair<String, String>,
+  mcq: Triple<String, List<String>, Int>,
+  mcqExplain: String,
+): Chapter {
+  val cid = "${bookId}_$num"
+  return Chapter(
+    id = cid,
+    bookId = bookId,
+    number = num,
+    title = title,
+    summary = summary,
+    readMinutes = mins,
+    objectives = objectives,
+    sections = sections.map { ChapterSection(it.first, it.second) },
+    takeaways = takeaways,
+    questions = listOf(
+      QuestionAnswer("${cid}_q1", QuestionType.SHORT, shortQ.first, shortQ.second, "2 Marks"),
+      QuestionAnswer("${cid}_q2", QuestionType.LONG, longQ.first, longQ.second, "5 Marks"),
+      QuestionAnswer(
+        id = "${cid}_q3",
+        type = QuestionType.MCQ,
+        question = mcq.first,
+        answer = mcqExplain,
+        marks = "1 Mark",
+        options = mcq.second,
+        correctOptionIndex = mcq.third,
+      ),
+    ),
+  )
+}
+
+internal fun buildClass11Books(): List<Book> = listOf(
+  Book(
+    id = "c11_phy", classId = "class_11", subjectId = "physics",
+    title = "Physics XI — Mechanics", subtitle = "Units, motion, Newton's laws & gravitation",
+    boardLabel = "Class 11 · Science Stream", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c11Ch(
+        "c11_phy", 1, "Laws of Motion",
+        "Master inertia, momentum, Newton's three laws, impulse, and conservation of momentum.",
+        5,
+        listOf("State all three Newton's Laws clearly", "Relate net force to rate of change of momentum", "Apply action-reaction pairs to daily motion"),
+        listOf(
+          "Inertia & Momentum" to "Newton's First Law explains inertia: an object stays at rest or keeps moving at constant velocity unless an unbalanced external force acts on it. Momentum p equals mass times velocity (p = m × v).",
+          "F = ma & Action-Reaction" to "The Second Law shows that net force equals the rate of change of momentum, simplifying to F = ma for constant mass. The Third Law states that every action has an equal and opposite reaction acting on two different bodies.",
+        ),
+        listOf("SI unit of force is Newton (N = kg·m/s²).", "Action and reaction never cancel because they act on different objects."),
+        "Why does a cricketer pull his hands back while catching a fast ball?" to "Pulling the hands back increases the time taken to stop the ball, reducing the rate of change of momentum and thus lowering the impact force on the palms.",
+        "State Newton's three laws of motion and give one practical example for each." to "First Law (Inertia): a passenger jerks forward when a moving bus brakes suddenly. Second Law (F = ma): a heavier cricket ball needs more force than a tennis ball for the same acceleration. Third Law (Action-Reaction): a rocket pushes hot gases downward while gases push the rocket upward.",
+        Triple("What is the SI unit of linear momentum?", listOf("N/s", "kg·m/s", "Joule", "Watt"), 1),
+        "Since momentum p = m × v, its SI unit is kg × m/s.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_chem", classId = "class_11", subjectId = "chemistry",
+    title = "Chemistry XI — Core", subtitle = "Mole concept, atomic structure & bonding",
+    boardLabel = "Class 11 · Science Stream", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c11Ch(
+        "c11_chem", 1, "Structure of Atom",
+        "Trace electrons, protons, neutrons, Bohr's energy shells, and modern quantum orbitals.",
+        5,
+        listOf("Describe subatomic particles and atomic number", "Explain Bohr's quantized orbits", "State Pauli Exclusion and Hund's Rule"),
+        listOf(
+          "Bohr's Energy Levels" to "Electrons revolve around the dense positive nucleus in fixed circular paths called shells (K, L, M, N) without losing energy. Absorbing energy jumps an electron to a higher shell; dropping back emits light.",
+          "Orbitals & Quantum Numbers" to "Modern quantum mechanics replaces flat rings with 3D regions of high probability called orbitals (s, p, d, f). Four quantum numbers specify the exact address, shape, orientation, and spin of every electron.",
+        ),
+        listOf("Atomic number Z = number of protons.", "s holds 2 electrons, p holds 6, d holds 10, f holds 14."),
+        "What is the maximum number of electrons that can occupy a p-subshell?" to "A p-subshell has three orbitals (px, py, pz), each holding at most 2 electrons with opposite spins, so it holds 6 electrons maximum.",
+        "Explain the four quantum numbers and what each tells us about an electron." to "Principal (n) gives shell size and energy. Azimuthal (l) gives subshell shape (s, p, d, f). Magnetic (m) specifies orbital orientation in 3D space. Spin (s) tells whether the electron spins clockwise (+½) or anticlockwise (-½).",
+        Triple("Who proposed the planetary shell model with fixed energy orbits?", listOf("Dalton", "Niels Bohr", "Mendeleev", "Boyle"), 1),
+        "Niels Bohr introduced quantized circular orbits explaining hydrogen's line spectrum.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_bio", classId = "class_11", subjectId = "biology",
+    title = "Biology XI — Living Systems", subtitle = "Cell cycle, plant physiology & human body",
+    boardLabel = "Class 11 · Science Stream", coverArt = CoverArt.SCIENCE,
+    chapters = listOf(
+      c11Ch(
+        "c11_bio", 1, "Cell Cycle and Division",
+        "Compare interphase, mitosis for growth and repair, and meiosis for genetic diversity.",
+        5,
+        listOf("Summarize G1, S, and G2 phases of interphase", "Distinguish mitosis from meiosis", "Understand crossing over in meiosis"),
+        listOf(
+          "Preparation in Interphase" to "Before dividing, a cell spends over 90% of its life preparing in Interphase: G1 grows the cell, S phase duplicates DNA exactly, and G2 synthesizes final proteins for division.",
+          "Mitosis vs. Meiosis" to "Mitosis creates two genetically identical diploid daughter cells for body growth and wound healing. Meiosis runs two divisions to produce four haploid gametes (sperm or egg) carrying half the chromosome number and fresh variation.",
+        ),
+        listOf("DNA replication takes place during the S (Synthesis) phase.", "Mitosis is equational division; Meiosis is reductional division."),
+        "During which phase of the cell cycle does DNA replicate?" to "DNA replication occurs during the S (Synthesis) phase of interphase.",
+        "Differentiate clearly between mitosis and meiosis on three important points." to "1) Site: Mitosis occurs in somatic body cells; meiosis in reproductive germ cells. 2) Outcome: Mitosis yields 2 identical diploid cells; meiosis yields 4 varied haploid gametes. 3) Purpose: Mitosis enables growth and repair; meiosis enables sexual reproduction and genetic variation.",
+        Triple("How many daughter cells are formed at the end of one complete meiosis?", listOf("1", "2", "4", "8"), 2),
+        "Meiosis I and II together produce four haploid daughter cells.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_math", classId = "class_11", subjectId = "math",
+    title = "Mathematics XI", subtitle = "Sets, functions, limits & straight lines",
+    boardLabel = "Class 11 · Core Math", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c11Ch(
+        "c11_math", 1, "Sets and Venn Diagrams",
+        "Work fluently with subsets, unions, intersections, complements, and De Morgan's Laws.",
+        5,
+        listOf("Write sets in roster and set-builder forms", "Compute union, intersection, and difference", "Apply De Morgan's Laws cleanly"),
+        listOf(
+          "Well-Defined Collections" to "A set is a well-defined collection of distinct objects—for example, all vowels in English {a, e, i, o, u}. Phrases like 'best actors' are not sets because opinions vary.",
+          "Set Operations" to "Union (A ∪ B) combines every element from either set. Intersection (A ∩ B) keeps only elements common to both. The complement (A') holds everything in the universal set outside A.",
+        ),
+        listOf("Number of subsets of a set with n elements is 2ⁿ.", "Empty set (∅) is a subset of every set."),
+        "If set A has 3 elements, how many total subsets does A have?" to "A set with n elements has 2ⁿ subsets. For n = 3, 2³ = 8 subsets.",
+        "State De Morgan's Laws for two sets A and B and verify their meaning in words." to "1) (A ∪ B)' = A' ∩ B': what is outside the union of A and B is outside both A and B individually. 2) (A ∩ B)' = A' ∪ B': what is not in both sets simultaneously must be outside A, outside B, or outside both.",
+        Triple("If A = {1, 2, 3} and B = {3, 4, 5}, what is A ∩ B?", listOf("{1, 2}", "{3}", "{1, 2, 3, 4, 5}", "{4, 5}"), 1),
+        "Intersection keeps only elements shared by both sets, which is {3}.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_acc", classId = "class_11", subjectId = "accountancy",
+    title = "Financial Accounting XI", subtitle = "Journal entries, ledger, trial balance & GST",
+    boardLabel = "Class 11 · Commerce Stream", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c11Ch(
+        "c11_acc", 1, "Accounting Equation & Double Entry",
+        "Balance Assets = Liabilities + Capital and record business transactions accurately.",
+        5,
+        listOf("Apply Assets = Liabilities + Capital", "Know golden rules of debit and credit", "Distinguish cash and credit transactions"),
+        listOf(
+          "The Golden Balance" to "Every business transaction affects at least two accounts, keeping Assets = Liabilities + Capital always balanced. When a founder invests cash, Cash (Asset) rises and Capital rises equally.",
+          "Golden Rules of Accounting" to "Personal Account: Debit the receiver, Credit the giver. Real Account: Debit what comes in, Credit what goes out. Nominal Account: Debit expenses and losses, Credit incomes and gains.",
+        ),
+        listOf("Every Debit must have an equal corresponding Credit.", "A Trial Balance checks arithmetical accuracy of ledgers."),
+        "State the fundamental accounting equation." to "Assets = Liabilities + Capital (Owner's Equity).",
+        "Explain the three Golden Rules of Accounting with one short example for each." to "Personal: Paid cash to Rahul → Debit Rahul (receiver). Real: Purchased furniture for cash → Debit Furniture (comes in), Credit Cash (goes out). Nominal: Paid office rent → Debit Rent (expense).",
+        Triple("If a business has Assets of ₹80,000 and Liabilities of ₹30,000, what is Capital?", listOf("₹1,10,000", "₹50,000", "₹30,000", "₹40,000"), 1),
+        "Capital = Assets − Liabilities = ₹80,000 − ₹30,000 = ₹50,000.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_bst", classId = "class_11", subjectId = "business",
+    title = "Business Studies XI", subtitle = "Forms of business, trade & entrepreneurship",
+    boardLabel = "Class 11 · Commerce Stream", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_bst", 1, "Forms of Business Organisation",
+        "Compare sole proprietorship, partnership, cooperatives, and joint stock companies.",
+        5,
+        listOf("Identify key merits of sole proprietorship", "Explain unlimited vs. limited liability", "Compare partnerships and companies"),
+        listOf(
+          "Sole Proprietorship & Partnership" to "A sole proprietor runs a shop independently—quick decisions and full profits, yet unlimited liability. A partnership pools capital and skills from 2 or more partners bound by a written Partnership Deed.",
+          "Joint Stock Company" to "A company is a separate legal entity owned by shareholders with limited liability. It raises massive capital easily and enjoys perpetual succession beyond the lifetime of any single founder.",
+        ),
+        listOf("Limited liability protects a shareholder's personal assets.", "Partnership Deed prevents disputes among partners."),
+        "What is meant by 'unlimited liability' in sole proprietorship?" to "If business assets cannot repay debts, the owner's personal assets (like savings or property) may be used to settle business dues.",
+        "Compare a Sole Proprietorship with a Joint Stock Company on three features." to "1) Ownership: One person vs. many shareholders. 2) Liability: Unlimited vs. limited to unpaid share value. 3) Capital & Life: Limited capital ending with owner vs. huge capital with perpetual succession.",
+        Triple("Which business form has a separate legal entity and perpetual succession?", listOf("Sole proprietorship", "Joint stock company", "Unregistered shop", "Street stall"), 1),
+        "A registered company continues independently of changes in ownership.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_eco", classId = "class_11", subjectId = "economics",
+    title = "Microeconomics & Stats XI", subtitle = "Demand, supply, elasticity & statistics",
+    boardLabel = "Class 11 · Commerce & Arts", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c11Ch(
+        "c11_eco", 1, "Theory of Consumer Demand",
+        "Explore the Law of Demand, demand curves, substitute goods, and price elasticity.",
+        5,
+        listOf("State the Law of Demand cleanly", "Distinguish movement along vs. shift of demand curve", "Identify factors affecting demand"),
+        listOf(
+          "Price and Quantity Demanded" to "Other things remaining constant (ceteris paribus), when the price of a good rises, consumers buy less of it; when the price falls, quantity demanded increases. That inverse link is the Law of Demand.",
+          "Shifts in Demand" to "Changes in income, tastes, or prices of related goods (like tea and coffee substitutes) shift the entire demand curve right or left instead of merely sliding along it.",
+        ),
+        listOf("Normal demand curve slopes downward from left to right.", "Tea and coffee are substitutes; car and petrol are complements."),
+        "What is the difference between substitute goods and complementary goods?" to "Substitutes replace each other (tea and coffee), whereas complements are used together (car and petrol, ink and pen).",
+        "State the Law of Demand and explain three factors other than price that shift demand." to "Law of Demand states an inverse relation between price and quantity demanded when other factors stay constant. Shifts happen due to: 1) Consumer income (higher income boosts normal-good demand), 2) Tastes and fashion trends, and 3) Prices of related substitute or complementary goods.",
+        Triple("When the price of coffee rises, demand for its substitute tea typically:", listOf("Falls", "Rises", "Becomes zero", "Turns negative"), 1),
+        "Higher coffee prices nudge buyers toward tea, increasing tea demand.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_his", classId = "class_11", subjectId = "history",
+    title = "Themes in World History XI", subtitle = "Mesopotamia, empires & modern transitions",
+    boardLabel = "Class 11 · Humanities Stream", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_his", 1, "Writing and City Life",
+        "Visit ancient Mesopotamia between Tigris and Euphrates where cuneiform writing began.",
+        5,
+        listOf("Locate Mesopotamia on the world map", "Explain why writing developed for trade", "Describe early urban layout and temples"),
+        listOf(
+          "Cradle of Early Cities" to "Lying between the Tigris and Euphrates rivers (modern Iraq), southern Mesopotamia grew lush barley and dates, supporting dense cities like Ur and Uruk connected by busy river trade.",
+          "Birth of Cuneiform Script" to "Around 3200 BCE, scribes pressed wedge-shaped reed marks into damp clay tablets to keep temple accounts of grain, sheep, and trade—creating humanity's earliest writing system: cuneiform.",
+        ),
+        listOf("Mesopotamia means 'land between two rivers'.", "Cuneiform means 'wedge-shaped' script pressed on clay tablets."),
+        "Why did writing first emerge in ancient Mesopotamian cities?" to "Growing cities and temples needed permanent records to track grain harvests, trade exchanges, and livestock instead of relying solely on memory.",
+        "Explain the key features that made Mesopotamia a thriving urban civilization." to "Fertile river plains produced surplus food; efficient water transport lowered trade costs; specialized artisans forged bronze tools and pottery; and cuneiform writing enabled reliable laws, literature, and accounting.",
+        Triple("What material did Mesopotamian scribes press cuneiform symbols onto?", listOf("Plastic sheets", "Wet clay tablets", "Steel plates", "Glass tiles"), 1),
+        "Clay tablets hardened in the sun, preserving ancient records for thousands of years.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_geo", classId = "class_11", subjectId = "geography",
+    title = "Physical Geography XI", subtitle = "Earth's interior, climate & monsoon India",
+    boardLabel = "Class 11 · Humanities Stream", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_geo", 1, "Composition of the Atmosphere",
+        "Explore nitrogen, oxygen, greenhouse gases, and the five protective atmospheric layers.",
+        5,
+        listOf("Recall percentage of major atmospheric gases", "Name layers from troposphere to exosphere", "Explain why the ozone layer matters"),
+        listOf(
+          "Gases That Sustain Life" to "Dry air contains roughly 78% Nitrogen, 21% Oxygen, nearly 1% Argon, and trace Carbon Dioxide (0.04%) that keeps Earth comfortably warm via the natural greenhouse effect.",
+          "Five Sky Layers" to "All weather, clouds, and rainfall happen in the lowest layer—the Troposphere. Just above sits the calm Stratosphere, home to the ozone shield blocking harmful UV rays, followed by Mesosphere, Thermosphere, and Exosphere.",
+        ),
+        listOf("Weather occurs strictly in the Troposphere.", "Jet aircraft prefer the calm lower Stratosphere."),
+        "In which atmospheric layer is the protective ozone layer found?" to "The ozone layer is concentrated inside the Stratosphere.",
+        "Name all five layers of the atmosphere in order and state one key feature of each." to "1) Troposphere: clouds and weather. 2) Stratosphere: ozone layer blocking UV rays. 3) Mesosphere: meteors burn up here. 4) Thermosphere: reflects radio waves (ionosphere) and auroras shine. 5) Exosphere: thinnest outer layer merging into space.",
+        Triple("Which gas makes up nearly 78% of Earth's atmosphere?", listOf("Oxygen", "Nitrogen", "Argon", "Hydrogen"), 1),
+        "Nitrogen accounts for about 78% of clean, dry atmospheric air.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_pol", classId = "class_11", subjectId = "polsci",
+    title = "Political Theory & Constitution XI", subtitle = "Rights, liberty, equality & Parliament",
+    boardLabel = "Class 11 · Humanities Stream", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_pol", 1, "Liberty and Equality",
+        "Examine positive vs. negative freedom, harm principle, and equal opportunity in society.",
+        5,
+        listOf("Contrast negative and positive liberty", "Explain John Stuart Mill's Harm Principle", "Understand equality of opportunity"),
+        listOf(
+          "Two Sides of Freedom" to "Negative liberty means absence of external restrictions—being left alone to choose. Positive liberty means having real conditions like education, health, and safety to actually grow your talent.",
+          "Why Equality Matters" to "Equality does not mean forcing everyone to earn or dress identically; it means ensuring fair opportunity so no talent is blocked by birth, gender, or poverty.",
+        ),
+        listOf("Law protects freedom by preventing harm to others.", "True democracy balances liberty with social equality."),
+        "What is the difference between negative and positive liberty?" to "Negative liberty removes unfair outside barriers, while positive liberty builds enabling conditions (like schools and healthcare) so citizens can thrive.",
+        "Explain how equality of opportunity strengthens a democratic society." to "When every child gets fair access to education, legal rights, and jobs regardless of background, society unlocks hidden talent, reduces resentment, and deepens national unity.",
+        Triple("Which thinker championed the 'Harm Principle' to limit interference?", listOf("J.S. Mill", "Newton", "Adam Smith", "Euclid"), 0),
+        "John Stuart Mill argued freedom may only be restricted to prevent harm to others.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_eng", classId = "class_11", subjectId = "english",
+    title = "Hornbill English XI", subtitle = "Prose essays, modern poetry & note-making",
+    boardLabel = "Class 11 · Core Language", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_eng", 1, "The Portrait of a Lady",
+        "Khushwant Singh's moving tribute to his grandmother's quiet dignity, faith, and bond.",
+        4,
+        listOf("Trace emotional phases in a memoir", "Identify vivid character imagery", "Learn note-making abbreviations"),
+        listOf(
+          "Three Phases of Friendship" to "In the village, grandmother walked the narrator to school every morning. In the city, English lessons and science created quiet distance. When he left for university, she accepted solitude silently with prayer beads and feeding sparrows.",
+          "Timeless Grace" to "Even in her final moments, the sparrows sat silently on her courtyard floor without touching bread crumbs—a deeply tender tribute to her gentle spirit.",
+        ),
+        listOf("Generational change may shift habits without erasing love.", "Show, don't just tell, emotion through crisp sensory details."),
+        "How did grandmother spend her afternoons in the city house?" to "She sat peacefully spinning her wheel, reciting prayers, and feeding hundreds of chirping sparrows in the courtyard.",
+        "Describe how the relationship between the narrator and his grandmother evolved across three phases." to "Phase 1 (Village): constant companions sharing morning routines. Phase 2 (City school): gentle gap as modern subjects replaced scriptures. Phase 3 (University): dignified acceptance through silent prayer and loving farewells.",
+        Triple("Who authored 'The Portrait of a Lady'?", listOf("R.K. Narayan", "Khushwant Singh", "Vikram Seth", "Arundhati Roy"), 1),
+        "Renowned Indian author Khushwant Singh wrote this heartfelt autobiographical sketch.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_hin", classId = "class_11", subjectId = "hindi",
+    title = "Aroh Hindi XI", subtitle = "Premchand, Meera ke pad & patrakarita",
+    boardLabel = "Class 11 · Core Language", coverArt = CoverArt.HUMANITIES,
+    chapters = listOf(
+      c11Ch(
+        "c11_hin", 1, "Namak Ka Daroga",
+        "Munshi Premchand ki kaljayi kahani: imaandari (Vanshidhar) aur dhan ke beech takrav.",
+        5,
+        listOf("Analyze conflict between honesty and bribery", "Evaluate character strength of Vanshidhar", "Connect literature to modern ethics"),
+        listOf(
+          "Imaandari Ki Pariksha" to "Pandit Alopidin apni daulat ke bal par sab kuch kharidne ka ghamand rakhta tha. Magar imaandar daroga Vanshidhar ne chaalis hazaar ki rishwat thukra kar kanoon ka saath diya.",
+          "Ant Mein Satya Ki Jeet" to "Naukri chali jaane ke baad bhi Vanshidhar toota nahi. Aakhirkar Alopidin khud uske ghar aakar maafi mangta hai aur apni sari sampatti ka permanent manager bana deta hai.",
+        ),
+        listOf("Imaandari ka rasta shuru mein kathin hota hai par ant mein samman dilata hai.", "Charitra ki taqat daulat se badi hoti hai."),
+        "Vanshidhar ne Alopidin ki rishwat kyun thukra di?" to "Vanshidhar ke liye kartavya aur imaandari paise se kahin badhkar the; unhone kanoon ke prati wafadari nibhayi.",
+        "‘Namak Ka Daroga’ kahani mein Alopidin ka charitra parivartan samjhayein." to "Shuru mein Alopidin ko dhan ki shakti par bharosa tha. Parantu Vanshidhar ki adig imaandari dekhkar uska hriday badal gaya aur usne svayam svikar kiya ki imaandar vyakti hi sabse anmol hota hai.",
+        Triple("Daroga Vanshidhar ko kiski rishwat pesh ki gayi thi?", listOf("Hazaar rupaye", "Chaalis hazaar rupaye", "Ek gaadi", "Ek khet"), 1),
+        "Alopidin ne rishwat badhate hue chaalis hazaar rupaye tak pesh kiye, par Vanshidhar nahi jhuke.",
+      ),
+    ),
+  ),
+  Book(
+    id = "c11_comp", classId = "class_11", subjectId = "computer",
+    title = "Computer Science XI (Python)", subtitle = "Lists, dictionaries, loops & Boolean logic",
+    boardLabel = "Class 11 · Computer Science", coverArt = CoverArt.MATH,
+    chapters = listOf(
+      c11Ch(
+        "c11_comp", 1, "Python Lists & Dictionaries",
+        "Store ordered collections with lists and fast key-value lookups using dictionaries.",
+        5,
+        listOf("Contrast mutable lists with immutable tuples", "Iterate through lists with for-loops", "Store records using dictionary key-value pairs"),
+        listOf(
+          "Lists & Tuples" to "A Python List uses square brackets [10, 20, 30] and can be modified in place (mutable). A Tuple uses parentheses (10, 20) and cannot be changed once created (immutable)—great for fixed coordinates.",
+          "Dictionaries for Fast Lookup" to "A Dictionary maps unique keys to values, e.g., marks = {'Math': 96, 'Science': 92}. Fetching marks['Math'] returns 96 immediately regardless of dataset size.",
+        ),
+        listOf("Lists are mutable; Tuples and Strings are immutable.", "Dictionary keys must be unique and immutable."),
+        "What is the main difference between a Python list and a tuple?" to "A list is mutable (elements can be added, changed, or removed), whereas a tuple is immutable (cannot be modified after creation).",
+        "Explain how a Python dictionary helps organize student report card data cleanly." to "Instead of memorizing index positions, a dictionary stores clear subject names as keys paired with scores as values—for example, {'Physics': 91, 'English': 88}—making updates, searches, and averages intuitive and fast.",
+        Triple("Which bracket creates a Python dictionary?", listOf("[]", "()", "{}", "<>"), 2),
+        "Curly braces {} define key:value dictionaries in Python.",
+      ),
+    ),
+  ),
+)
